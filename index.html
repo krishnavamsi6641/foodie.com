@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ember &amp; Leaf – Wood-fired kitchen</title>
+  <meta name="description" content="Wood-fired dishes, seasonal vegetables and house-made breads. See the menu and reserve a table.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top">Ember &amp; Leaf</a>
+    <button class="nav-toggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav id="nav" class="nav">
+      <a href="#menu">Menu</a>
+      <a href="#chefs">Our chefs</a>
+      <a href="#reviews">Reviews</a>
+      <a class="btn btn-small" href="#reserve">Reserve a table</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <h1>Everything is cooked over fire.</h1>
+      <p class="lead">Vegetables, breads, fish and meat, finished over oak and mango wood. Open Tuesday to Sunday, 12 pm to 10 pm.</p>
+      <a class="btn" href="#reserve">Reserve a table</a>
+      <a class="btn btn-ghost" href="#menu">See the menu</a>
+    </section>
+
+    <section class="section" id="menu">
+      <h2>Menu</h2>
+      <div class="tabs" role="tablist" aria-label="Menu categories">
+        <button role="tab" aria-selected="true" data-cat="starters">Starters</button>
+        <button role="tab" aria-selected="false" data-cat="mains">Mains</button>
+        <button role="tab" aria-selected="false" data-cat="desserts">Desserts</button>
+      </div>
+      <ul class="dishes" id="dishes"></ul>
+    </section>
+
+    <section class="section section-tint" id="chefs">
+      <h2>Our chefs</h2>
+      <div class="people">
+        <article class="person"><img src="images/avatar-1.svg" alt="" width="96" height="96"><h3>Meera Rao</h3><p>Head chef. Runs the fire and the daily menu.</p></article>
+        <article class="person"><img src="images/avatar-2.svg" alt="" width="96" height="96"><h3>Daniel Okafor</h3><p>Bread and pastry. Bakes every morning at 5.</p></article>
+        <article class="person"><img src="images/avatar-3.svg" alt="" width="96" height="96"><h3>Lucia Fernandes</h3><p>Vegetables and sauces, sourced from local farms.</p></article>
+      </div>
+    </section>
+
+    <section class="section" id="reviews">
+      <h2>What guests say</h2>
+      <div class="people">
+        <blockquote class="review"><img src="images/avatar-4.svg" alt="" width="56" height="56"><p>The charred cabbage alone is worth the trip. Service was warm and unhurried.</p><cite>Arjun K.</cite></blockquote>
+        <blockquote class="review"><img src="images/avatar-5.svg" alt="" width="56" height="56"><p>We booked for a birthday and they brought out a smoked-honey cake. Lovely evening.</p><cite>Priya S.</cite></blockquote>
+        <blockquote class="review"><img src="images/avatar-6.svg" alt="" width="56" height="56"><p>Great vegetarian options that don't feel like an afterthought.</p><cite>Tom H.</cite></blockquote>
+      </div>
+    </section>
+
+    <section class="section section-tint" id="reserve">
+      <h2>Reserve a table</h2>
+      <p class="section-lead">Tell us when you're coming. We'll confirm by email within a few hours.</p>
+      <form id="reserve-form" novalidate>
+        <label>Name <input type="text" name="name" autocomplete="name" required><span class="error" aria-live="polite"></span></label>
+        <label>Email <input type="email" name="email" autocomplete="email" required><span class="error" aria-live="polite"></span></label>
+        <div class="row">
+          <label>Date <input type="date" name="date" required><span class="error" aria-live="polite"></span></label>
+          <label>Time
+            <select name="time"><option>12:00</option><option>13:30</option><option>19:00</option><option>20:30</option></select>
+          </label>
+          <label>Guests <input type="number" name="guests" min="1" max="12" value="2" required><span class="error" aria-live="polite"></span></label>
+        </div>
+        <button class="btn" type="submit">Request reservation</button>
+        <p class="form-status" id="form-status" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p>&copy; <span id="year"></span> Ember &amp; Leaf</p>
+    <p>12 Orchard Lane &middot; <a href="mailto:hello@example.com">hello@example.com</a></p>
+  </footer>
+  <script src="script.js"></script>
+</body>
+</html>
